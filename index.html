@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Discover Jio | Employee Learning</title>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#1038bd;--navy:#0b2058;--ink:#17294c;--muted:#61708a;--bg:#f3f6fc;--line:#e0e7f2;--green:#08765a}
+body{margin:0;background:var(--bg);font:15px/1.6 Arial,sans-serif;color:var(--ink)}
+button,input,select{font:inherit}
+button,a{cursor:pointer;transition:.2s}
+button{border:0;border-radius:12px;padding:12px 19px;font-weight:700}
+button:hover{filter:brightness(.95);transform:translateY(-1px)}
+button:focus-visible,a:focus-visible{outline:3px solid #efaa36;outline-offset:3px}
+a{color:var(--blue);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline}
+header{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.top{max-width:1250px;margin:auto;display:flex;align-items:center;gap:13px;padding:14px 25px}
+.logo{width:47px;height:47px;border-radius:50%;display:grid;place-items:center;background:#1036ae;color:white;font-size:23px;font-weight:900;letter-spacing:-1.8px}
+.brand{font-weight:800;color:var(--navy);font-size:18px;line-height:1.2}
+.brand small{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:5px;letter-spacing:1px}
+.spacer{flex:1}
+.progress{width:180px}
+.track{background:#e6ebf5;border-radius:20px;height:7px;overflow:hidden}
+.fill{background:#1264ed;height:100%;transition:width .35s;border-radius:20px}
+.small,small{font-size:12px;color:var(--muted)}
+.layout{max-width:1250px;margin:24px auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;padding:0 25px}
+aside{align-self:start;position:sticky;top:100px;background:white;border:1px solid var(--line);border-radius:20px;padding:17px 12px}
+.label{font-size:11px;letter-spacing:1.5px;font-weight:800;text-transform:uppercase;color:var(--muted);margin:5px 10px 14px}
+.nav{display:flex;align-items:center;text-align:left;width:100%;gap:10px;background:transparent;color:#455575;font-size:13px;padding:12px 8px;margin:3px 0;border-radius:10px}
+.nav.active{background:#eaf0ff;color:var(--blue)}
+.num{background:#f0f3f9;color:#607293;border-radius:9px;min-width:30px;height:30px;display:grid;place-items:center;font-size:12px}
+.active .num{background:var(--blue);color:white}
+.num.done{background:#dbf6e9;color:#08684d}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#081d66,#123ecc 64%,#3267ed);border-radius:24px;color:white;padding:42px 38px;min-height:295px;display:flex;align-items:center}
+.heroText{position:relative;z-index:2;max-width:65%}
+.hero h1{font-size:clamp(34px,4.7vw,56px);letter-spacing:-2.2px;line-height:1.06;margin:12px 0 15px}
+.hero p{color:#dce6ff;font-size:16px;max-width:440px}
+.hero svg{position:absolute;right:-15px;width:43%;top:50%;transform:translateY(-50%)}
+.eyebrow{font-size:11px;letter-spacing:1.8px;font-weight:800;text-transform:uppercase;color:#a9f1ff}
+.primary{background:var(--blue);color:white}
+.white{background:white;color:var(--blue)}
+.secondary{background:#e9effc;color:var(--blue)}
+.ghost{background:white;color:var(--muted);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:17px 0}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;overflow-wrap:anywhere}
+.grid .card{margin:0}
+h1,h2,h3{color:var(--navy);line-height:1.25;letter-spacing:-.5px}
+.hero h1,.hero h2{color:white}
+h1{font-size:34px;letter-spacing:-1px;margin:12px 0}
+h2{font-size:23px;margin:26px 0 12px}
+h3{font-size:17px;margin:9px 0}
+.card h2:first-child,.card h3:first-child{margin-top:0}
+p{margin:8px 0 14px}
+.card p:last-child{margin-bottom:0}
+.muted{color:var(--muted)}
+.stat{font-size:29px;font-weight:800;color:var(--blue);letter-spacing:-1px;line-height:1.3}
+.statLabel{font-size:13px;font-weight:600;margin-top:6px}
+.pill{display:inline-block;background:#eaf0ff;color:var(--blue);border-radius:20px;padding:5px 11px;font-size:11px;font-weight:800;letter-spacing:.4px}
+.green{background:#e2f7ec;color:var(--green)}
+.note{background:#e8f1ff;color:#164491;border-radius:13px;padding:17px 20px;margin:16px 0;border-left:4px solid #3973ef}
+.warning{background:#fff6df;border-color:#e8ac32;color:#86520f}
+.lesson{display:flex;align-items:center;gap:16px;text-align:left;background:white;border:1px solid var(--line);border-radius:15px;padding:18px;width:100%;margin:10px 0;color:var(--ink)}
+.lesson .num{width:43px;height:43px;min-width:43px;font-size:15px}
+.lesson strong{display:block;font-size:16px}
+.lesson small{font-weight:400;display:block;margin-top:4px}
+.arrow{font-size:21px;margin-left:auto;color:var(--blue)}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
+th{background:#edf2fc;color:#234685}
+td,th{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.tablewrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:15px;margin:16px 0}
+details{background:white;border:1px solid var(--line);border-radius:13px;margin:10px 0;padding:15px 18px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}
+details p{margin:12px 0 2px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bottom{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:25px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}
+.tabs button{background:white;color:#435778;border:1px solid var(--line);font-size:13px;padding:10px 16px}
+.tabs button.selected{background:var(--blue);color:white}
+.option{display:block;width:100%;text-align:left;background:#f6f8fc;border:1.5px solid #dbe4f2;margin:9px 0;color:var(--ink);font-weight:500}
+.option.right{background:#e2f7eb;border-color:#42b985;color:#076342}
+.option.wrong{background:#fff0ee;border-color:#e89584;color:#a63525}
+.option:disabled{cursor:default;transform:none;filter:none}
+.feedback{padding:13px;border-radius:10px;margin:12px 0;background:#e5f5ed;color:#106a4f}
+.feedback.bad{background:#fff2e8;color:#92431d}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.field{margin:18px 0}
+.field label{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.field output{color:var(--blue);font-weight:800}
+.result{background:var(--navy);padding:23px;border-radius:15px;color:white}
+.result .stat{color:#9be9ff}
+.result small{color:#d2dcff}
+.bar{height:16px;display:flex;overflow:hidden;border-radius:10px;margin:18px 0}
+.bar span{height:100%}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0}
+.flow b{font-size:13px;background:#e9efff;color:var(--blue);padding:10px 13px;border-radius:10px}
+.flow i{color:#7393ce;font-style:normal}
+.footer{font-size:12px;color:var(--muted);margin:30px 0;text-align:center}
+.mobileOnly{display:none}
+.chapterhead{background:linear-gradient(120deg,#0c287e,#174bd6);padding:28px 30px;border-radius:20px;color:white}
+.chapterhead h1{color:white}
+.chapterhead p{color:#e2ebff;margin:6px 0 0}
+.price{font-size:30px;letter-spacing:-1px;font-weight:800;color:var(--blue)}
+.link{display:inline-block;margin-top:8px;font-size:13px}
+.quizscore{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;margin:20px auto}
+.quizscore div{background:white;width:116px;height:116px;display:grid;place-items:center;border-radius:50%;font-weight:900;font-size:32px;color:var(--blue)}
+.center{text-align:center}
+@media(max-width:850px){
+.layout{grid-template-columns:1fr;padding:0 15px;margin:15px auto;gap:12px}
+aside{display:none;position:static}
+aside.open{display:block}
+.mobileOnly{display:block}
+.top{padding:12px 15px;gap:9px}
+.progress{width:110px}
+.brand{font-size:15px}
+.brand small{font-size:9px}
+.logo{width:40px;height:40px;font-size:20px}
+#menu{padding:8px 11px}
+}
+@media(max-width:560px){
+.hero{padding:27px 22px;min-height:320px;align-items:start}
+.heroText{max-width:100%}
+.hero p{max-width:85%;font-size:14px}
+.hero svg{opacity:.25;width:65%;right:-50px;top:65%}
+.hero h1{font-size:41px}
+.grid,.three{grid-template-columns:1fr}
+.grid.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stats .card{padding:15px}
+.stat{font-size:25px}
+.card{padding:18px}
+.chapterhead{padding:23px 20px}
+h1{font-size:28px}
+h2{font-size:21px}
+.progress{width:74px}
+.progress .small{font-size:10px}
+.brand small{display:none}
+td,th{padding:10px;font-size:12px}
+button{padding:11px 14px}
+.bottom button{font-size:13px}
+}
+@media print{header,aside,.bottom,.tabs,button{display:none!important}.layout{display:block}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<div class="top">
+<div class="logo">Jio</div>
+<div class="brand">Discover Jio<small>EMPLOYEE INDUCTION</small></div>
+<div class="spacer"></div>
+<div class="progress"><div class="small" id="progressText">0% complete</div><div class="track"><div class="fill" id="progressFill" style="width:0%"></div></div></div>
+<button class="secondary mobileOnly" id="menu" onclick="document.querySelector('aside').classList.toggle('open')" aria-label="Course menu">☰</button>
+</div>
+</header>
+<div class="layout">
+<aside id="side"></aside>
+<main id="main"></main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const chapters=[
+["Welcome","Your learning journey",0],
+["The Jio ecosystem","Understand the company and its customers",3],
+["How Jio earns","Explore revenue, ARPU and profitability",4],
+["Mobility","Acquisition, recharges and retention",4],
+["JioHome","Fiber, AirFiber and household economics",4],
+["JioBusiness","Enterprise connectivity and digital solutions",3],
+["Products & offers","Explore plans and eligibility",5],
+["The network","Follow the journey of data",3],
+["Your role at Jio","Connect daily work to business outcomes",3],
+["Final assessment","10 questions to test your learning",5]
+];
+let current=0,done=[],answers={},best=0,offerTab=0,qi=0,qa=[],storage=true;
+try{const saved=JSON.parse(localStorage.getItem("discoverJioDec26")||"{}");done=saved.done||[];best=saved.best||0}catch(e){storage=false}
+function save(){try{localStorage.setItem("discoverJioDec26",JSON.stringify({done,best}))}catch(e){storage=false}}
+const money=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const count=n=>Number(n).toLocaleString("en-IN");
+const card=(title,txt)=>`<div class="card"><h3>${title}</h3>${txt}</div>`;
+const stat=(n,t,s="")=>`<div class="card"><div class="stat">${n}</div><div class="statLabel">${t}</div><small>${s}</small></div>`;
+const note=(s,w=false)=>`<div class="note ${w?"warning":""}">${s}</div>`;
+const details=(t,b)=>`<details><summary>${t}</summary><p>${b}</p></details>`;
+const table=(head,rows)=>`<div class="tablewrap"><table><thead><tr>${head.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+const link=(url,t)=>`<a class="link" href="${url}" target="_blank" rel="noopener noreferrer">${t} ↗</a>`;
+const flow=arr=>`<div class="flow">${arr.map(x=>`<b>${x}</b>`).join("<i>→</i>")}</div>`;
+const head=(i,t)=>`<div class="chapterhead"><div class="eyebrow">MODULE ${String(i).padStart(2,"0")} &nbsp; / &nbsp; ${chapters[i][2]} MIN</div><h1>${chapters[i][0]}</h1><p>${t}</p></div>`;
+const ril="https://www.ril.com/sites/default/files/2026-10/30102026_Media%20Release_RIL_Q2_FY2026-27_Financial_and_Operational_Performance.pdf";
+const jio="https://www.jio.com/";
+function nav(){
+let pc=Math.round(done.length/9*100);
+$("progressText").textContent=pc+"% complete";
+$("progressFill").style.width=pc+"%";
+$("side").innerHTML=`<div class="label">Learning path</div>`+chapters.map((c,i)=>`<button class="nav ${i===current?"active":""}" onclick="go(${i})"><span class="num ${done.includes(i)?"done":""}">${done.includes(i)?"✓":i===0?"⌂":String(i).padStart(2,"0")}</span>${c[0]}</button>`).join("")+`<hr><button class="nav ${current===10?"active":""}" onclick="go(10)"><span class="num">Aa</span>Glossary & sources</button><div style="padding:10px"><small>${done.length} of 9 completed<br>Best assessment score: ${best}%</small><br><button class="ghost" style="margin-top:12px;font-size:12px" onclick="resetCourse()">Reset progress</button></div>`;
+}
+function resetCourse(){if(confirm("Clear your progress and assessment score?")){done=[];best=0;answers={};qa=[];qi=0;save();go(0)}}
+function finish(i){if(!done.includes(i))done.push(i);save();nav()}
+function next(){finish(current);go(current+1)}
+const checks={
+1:["A customer buys groceries on JioMart. Should the entire purchase be counted as Jio Platforms telecom revenue?",["Yes, because the brand is Jio","No, JioMart belongs to the retail business"],1,"Different Reliance businesses have separate financial reporting boundaries."],
+2:["With 1,00,000 active users, what does a ₹10 monthly ARPU improvement generate, assuming the base stays constant?",["₹1 lakh per month","₹10 lakh per month","₹1 crore per month"],1,"1,00,000 × ₹10 = ₹10,00,000 additional monthly revenue."],
+3:["A territory acquires 5,000 customers but loses 3,800. What is its net addition?",["8,800","5,000","1,200"],2,"Net additions equal gross additions less customer losses."],
+4:["A new apartment has no wired fibre access. What should you do?",["Promise AirFiber immediately","Check AirFiber serviceability, capacity and installation feasibility","Recommend a premium plan before checking coverage"],1,"Customer eligibility and network feasibility must be established before a sale."],
+5:["A hospital wants to connect multiple branches reliably. What should you explore?",["An individual mobile recharge","Managed enterprise connectivity and service commitments","An entertainment-only subscription"],1,"Understand critical applications, locations, bandwidth, support and backup requirements."],
+6:["A customer asks whether every Jio plan includes Canva Pro for one year. What is the right answer?",["Yes, everyone gets Pro","Check the eligible account and displayed tier in MyJio","Buy any add-on and it is guaranteed"],1,"The eligible tier may be Pro or Pro Lite. Current terms and account eligibility determine the benefit."],
+7:["Wi-Fi works well near the router but poorly in one bedroom. What should you check first?",["Replace the entire external network","Router placement and indoor coverage","Increase the customer's mobile data allowance"],1,"Test performance in different rooms to isolate a local Wi-Fi coverage issue."],
+8:["Training completion improved to 100%. How do you establish business impact?",["Use completion alone","Check the relevant field outcome against a baseline and comparison group","Count slides presented"],1,"Capability building should translate into observable behaviour and measurable business outcomes."]
+};
+function check(i){
+let q=checks[i],a=answers[i];
+return `<div class="card" id="check"><span class="pill">QUICK CHECK</span><h3>${q[0]}</h3>${q[1].map((x,k)=>`<button class="option ${a!==undefined&&k===q[2]?"right":a===k?"wrong":""}" ${a!==undefined?"disabled":""} onclick="answer(${i},${k})">${String.fromCharCode(65+k)}. ${x}</button>`).join("")}${a!==undefined?`<div role="status" class="feedback ${a===q[2]?"":"bad"}"><b>${a===q[2]?"Correct!":"Let's review."}</b> ${q[3]}</div>${a!==q[2]?`<button class="secondary" onclick="retry(${i})">Try again</button>`:""}`:""}</div>`;
+}
+function answer(i,k){answers[i]=k;$("check").outerHTML=check(i);if(k===checks[i][2]){finish(i);$("nextBtn").disabled=false;$("nextBtn").style.opacity=1}}
+function retry(i){delete answers[i];$("check").outerHTML=check(i)}
+function welcome(){
+let resume=chapters.findIndex((c,i)=>i>0&&!done.includes(i));
+return `<div class="hero"><div class="heroText"><div class="eyebrow">WELCOME TO JIO</div><h1>Discover the<br>business of Jio.</h1><p>From a customer's first recharge to a connected home, discover how your work creates value.</p><button class="white" onclick="go(${resume<0?9:resume})">${done.length===9?"Review your learning":done.length?"Continue learning":"Start learning"} &nbsp; →</button></div>
+<svg viewBox="0 0 360 360" aria-hidden="true"><defs><radialGradient id="glow"><stop stop-color="#75e1ff" stop-opacity=".55"/><stop offset="1" stop-color="#75e1ff" stop-opacity="0"/></radialGradient></defs><circle cx="180" cy="180" r="175" fill="url(#glow)"/>
+<g fill="none" stroke="#a9dfff" opacity=".55"><circle cx="180" cy="180" r="135"/><circle cx="180" cy="180" r="102" stroke-dasharray="4 7"/><ellipse cx="180" cy="180" rx="67" ry="135"/><ellipse cx="180" cy="180" rx="135" ry="62"/><path d="M45 180H315M180 45V315M77 91L284 268M80 270L281 90"/></g>
+<g stroke="#b3edff" stroke-width="2" fill="none"><path d="M65 110L180 180L289 105M180 180L256 285M180 180L69 252"/></g>
+<g fill="#fff"><circle cx="65" cy="110" r="7"/><circle cx="289" cy="105" r="7"/><circle cx="256" cy="285" r="7"/><circle cx="69" cy="252" r="7"/><circle cx="180" cy="180" r="52"/></g>
+<g stroke="#1742c8" stroke-width="5" fill="none" stroke-linecap="round"><path d="M150 170Q180 143 210 170M160 181Q180 163 200 181M171 193Q180 185 189 193"/></g><circle cx="180" cy="204" r="5" fill="#1742c8"/></svg></div>
+<div class="grid three">${stat("34 min","Estimated duration","Learn at your own pace")}${stat("8","Learning modules","With practical activities")}${stat("80%","Assessment goal","10 questions")}</div>
+<h2>What you will learn</h2><p class="muted">Choose any section or follow the recommended sequence.</p>
+${chapters.slice(1).map((c,i)=>`<button class="lesson" onclick="go(${i+1})"><span class="num ${done.includes(i+1)?"done":""}">${done.includes(i+1)?"✓":String(i+1).padStart(2,"0")}</span><span><strong>${c[0]}</strong><small>${c[1]} · ${c[2]} min</small></span><span class="arrow">→</span></button>`).join("")}
+${note("<b>Learning tip</b><br>Answer each module's quick check correctly to complete it. The final assessment can be attempted multiple times. Progress stays in this browser when local storage is available.")}
+`;
+}
+function ecosystem(){return head(1,"Meet the businesses behind the Jio brand.")+
+`<h2>One customer, many digital needs</h2><p>Imagine a family of four. They use mobile internet, stream television, work from home and run a small business. Jio can serve several of these needs through different products.</p>
+<div class="grid">${card("Individual","Mobile voice, data, prepaid, postpaid and roaming.")}${card("Household","Wi-Fi, television, entertainment and connected devices.")}${card("Enterprise","Business connectivity, communication and managed services.")}${card("Digital customer","Applications, storage, entertainment and self-service.")}</div>
+<h2>Who does what?</h2><p class="muted">Expand each business to understand its role.</p>
+${details("Reliance Industries Limited (RIL)","The parent conglomerate with businesses across energy, retail, digital services and other sectors.")}
+${details("Jio Platforms Limited (JPL)","The digital services and technology business, including its telecom subsidiary RJIL.")}
+${details("Reliance Jio Infocomm Limited (RJIL)","The telecom operator responsible for connectivity services and network operations.")}
+${details("Reliance Retail and JioMart","The retail ecosystem connects customers to products and commerce through physical and digital channels.")}
+${details("JioStar and JioHotstar","Media, sports and entertainment products can complement connectivity through partnerships and bundles.")}
+${details("Jio Financial Services","A separately listed financial services business. Its financial results are distinct from Jio Platforms.")}
+<h2>How the business grows</h2>${flow(["Invest in network","Acquire customers","Deliver service","Earn recurring revenue","Reinvest"])}
+${note("<b>Remember</b><br>The same network can support mobile, home and enterprise customers. Shared infrastructure creates opportunities to improve utilisation and reduce average costs.")}`}
+function revenue(){return head(2,"Understand what a customer payment means for the business.")+
+`<h2>Jio at a glance</h2><span class="pill">REPORTED RESULTS · QUARTER ENDED 30 SEP 2026</span>
+<div class="grid stats">${stat("54.24 Cr","Customer base","Quarter-end customers")}${stat("₹218.80","Monthly ARPU","Average revenue per user")}${stat("₹40,475 Cr","Operating revenue","Jio Platforms")}${stat("₹8,387 Cr","Profit after tax","Jio Platforms")}</div>
+${table(["Metric","Sep 2025","Sep 2026"],[["Monthly churn","1.9%","1.6%"],["Monthly data per customer","38.7 GB","44.2 GB"],["EBITDA margin","51.6%","54.1%"],["Operating revenue","₹36,332 Cr","₹40,475 Cr"]])}
+${link(ril,"View RIL quarterly results, pages 5–7")}
+<div class="card"><h2>Where does ₹100 go?</h2><p>Approximate allocation of every ₹100 of operating revenue during the September 2026 quarter.</p>
+<div class="bar">${[["#1647cf",46],["#5797ed",19],["#f3ba4d",7],["#e37d82",7],["#0a9875",21]].map(x=>`<span style="background:${x[0]};width:${x[1]}%"></span>`).join("")}</div>
+${[["#1647cf","Operating expenses","₹46"],["#5797ed","Depreciation","₹19"],["#f3ba4d","Finance costs","₹7"],["#e37d82","Tax","₹7"],["#0a9875","Net profit","₹21"]].map(a=>`<div class="row" style="margin:9px 0"><span><i class="dot" style="background:${a[0]}"></i>${a[1]}</span><span class="spacer"></span><b>${a[2]}</b></div>`).join("")}
+<small>Rounded amounts. EBITDA was approximately ₹54 per ₹100 of operating revenue.</small></div>
+${details("What is EBITDA?","Earnings before interest, taxes, depreciation and amortisation. It helps explain operating performance before financing and certain accounting charges.")}
+${details("Why is profit different from cash flow?","Building networks and acquiring long-lived equipment require upfront cash. Asset costs are generally recognised over time through depreciation or amortisation.")}
+<div class="card"><span class="pill">INTERACTIVE SIMULATOR</span><h2>Change ARPU. See the impact.</h2>
+<p>Imagine a territory with 1 lakh active customers. Adjust the average monthly revenue per user.</p>
+${range("arpu","Monthly ARPU",100,500,220,5,"calcRevenue()")}
+<div class="result" id="revenueResult"></div><small>Illustration only. Assumes a constant base and excludes other business revenue.</small></div>`}
+function range(id,label,min,max,v,step,fn){return `<div class="field"><label for="${id}">${label}<output id="${id}Val"></output></label><input type="range" id="${id}" min="${min}" max="${max}" value="${v}" step="${step}" oninput="${fn}"></div>`}
+function calcRevenue(){let v=+$("arpu").value;$("arpuVal").textContent=money(v);$("revenueResult").innerHTML=`<small>Estimated monthly subscriber revenue</small><div class="stat">${money(v*100000)}</div>Annualised revenue: ${money(v*1200000)}<br>Change from ₹220 ARPU: ${v>=220?"+":"−"}${money(Math.abs(v-220)*100000)} / month`}
+function mobility(){return head(3,"Learn how customer acquisition, plan selection and retention work together.")+
+`<div class="grid">${card("Prepaid","Customers pay in advance for a defined validity period. Renewals and recharge behaviour are central to revenue.")}${card("Postpaid","Customers receive a bill for their service. Individual and family plans can serve different usage needs.")}</div>
+<h2>Follow a mobile customer</h2>${flow(["Lead","Plan selection","KYC","Activation","Usage","Recharge or bill","Retention"])}
+${table(["Term","Meaning"],[["Gross additions","New connections acquired during a period."],["Churn","Customers lost or becoming inactive under the applicable measurement rules."],["Net additions","Gross additions minus customer losses."],["MNP","Mobile number portability lets a customer change operators while retaining the number."],["ARPU","Average revenue per user during the reporting period."]])}
+<div class="card"><span class="pill">TRY IT YOURSELF</span><h2>Manage a territory</h2><p>You start with 1,00,000 active customers. Change customer acquisition and churn to see the closing base.</p>
+${range("gross","New customers",0,10000,5000,100,"calcMobile()")}${range("churn","Monthly churn",0,8,3,.1,"calcMobile()")}
+<div class="result" id="mobileResult"></div><small>Simplified model using the opening customer base to estimate losses.</small></div>
+${note("<b>Practical example</b><br>Increasing retailer productivity can improve acquisitions. Tracking first and subsequent recharges helps identify whether newly acquired customers stay active.")}
+<h2>Before recommending a plan</h2>${details("Ask about actual usage","How much data do you normally use? Are you frequently buying boosters? Do you need international roaming?")}${details("Understand budget and validity","Compare the customer's expected spend over the same period. A lower upfront price may have shorter validity.")}${details("Verify benefits","Confirm device compatibility, 5G coverage, eligibility, data limits and any applicable additional charges.")}`}
+function calcMobile(){let g=+$("gross").value,c=+$("churn").value,l=Math.round(c*1000),n=g-l;$("grossVal").textContent=count(g);$("churnVal").textContent=c.toFixed(1)+"%";$("mobileResult").innerHTML=`<small>Closing customer base</small><div class="stat">${count(100000+n)}</div>Customer losses: ${count(l)}<br>Net additions: ${n>=0?"+":""}${count(n)}<br><small>${n<0?"The base is shrinking. Investigate losses.":"Acquisition is covering customer losses."}</small>`}
+function home(){return head(4,"Understand the customer journey from serviceability to successful renewal.")+
+`<div class="grid stats">${stat("3 Cr","Fixed broadband customers","September 2026")}${stat("1.51 Cr","AirFiber customers","September 2026")}</div>
+${table(["Feature","JioFiber","JioAirFiber"],[["Last mile","Optical fibre to premises","Wireless link to a 5G site"],["Before booking","Fibre availability, route and access","Signal, capacity and serviceability"],["Installation","Fibre termination and router setup","Compatible equipment and suitable placement"],["Quality check","Incoming link and indoor Wi-Fi","Radio link and indoor Wi-Fi"]])}
+${note("AirFiber accounted for more than 75% of Jio's fixed broadband additions in the 12 months ended September 2026.")}
+<h2>Understand the household</h2>
+${details("Work-from-home customer","Ask about video calls, simultaneous users, upload requirements and working locations inside the home.")}
+${details("Entertainment-focused family","Check TV viewing preferences, channels, streaming apps, supported devices and the applicable pack.")}
+${details("Existing broadband customer","Find out what the customer wants to improve, such as coverage, reliability, speed, support or overall expenditure.")}
+<div class="card"><span class="pill">PAYBACK SIMULATOR</span><h2>Why retention matters</h2><p>Imagine that a connection requires ₹6,500 upfront and costs ₹250 each month to serve. Adjust revenue and customer lifetime.</p>
+${range("rent","Monthly revenue",300,1500,600,50,"calcHome()")}${range("months","Customer stays for",1,60,12,1,"calcHome()")}
+<div class="result" id="homeResult"></div>
+<p class="small">Hypothetical teaching example. These are not Jio's actual equipment costs, margins or targets. Shared costs and financing are excluded.</p></div>
+<h2>What makes a good installation?</h2>${flow(["Verify feasibility","Install correctly","Test coverage","Demonstrate usage","Confirm satisfaction"])}
+${note("An installation that works well on day one reduces the risk of repeat visits and early disconnection.")}`}
+function calcHome(){let r=+$("rent").value,m=+$("months").value,c=r-250,n=m*c-6500;$("rentVal").textContent=money(r);$("monthsVal").textContent=m+" months";$("homeResult").innerHTML=`<small>Contribution after upfront investment</small><div class="stat">${n<0?"−":""}${money(Math.abs(n))}</div>Monthly contribution: ${money(c)}<br>Payback: ${Math.ceil(6500/c)} months<br><small>${n<0?"Initial investment has not yet been recovered.":"Initial investment has been recovered in this example."}</small>`}
+function enterprise(){return head(5,"Explore how Jio helps organisations operate across locations.")+
+`<h2>A hospital with ten branches</h2><p>Imagine a hospital group that needs reliable internet, communication between branches, employee mobility and connected equipment. How would you approach the opportunity?</p>
+${table(["Business need","Potential solution"],[["Dedicated internet","Internet leased line"],["Connect branches","MPLS or SD-WAN"],["Connect employees","Corporate mobility"],["Monitor devices","Internet of Things connectivity"],["Manage computing and storage","Cloud services"],["Manage technology operations","Managed services"]])}
+${link(jio+"business/services/connectivity/","Explore JioBusiness connectivity")}
+<h2>From opportunity to revenue</h2>${flow(["Lead","Discovery","Proposal","Contract","Delivery","Billing","Collection"])}
+<div class="card"><span class="pill">BUSINESS EXAMPLE</span><h3>What is the annual contract value?</h3><p>A group of hospitals pays ₹8 lakh each month for a package of services throughout the year.</p>${details("Reveal the calculation","₹8 lakh × 12 months = ₹96 lakh in annual recurring billing, assuming the full package remains active. Actual revenue recognition depends on the contract.")}</div>
+<h2>Explore enterprise terminology</h2>
+${details("SLA — Service Level Agreement","Defines service commitments such as availability, support and response time.")}
+${details("MRC — Monthly Recurring Charges","The recurring amount billed for contracted monthly services.")}
+${details("TCV — Total Contract Value","The total contracted value over the agreed term, subject to the contract's scope.")}
+${details("SD-WAN — Software-defined Wide Area Network","Technology that helps manage network traffic across multiple sites and connectivity links.")}
+${details("IoT — Internet of Things","Connected equipment such as sensors, meters and tracking devices that communicate over a network.")}
+${note("A signed order is an important milestone. Delivery, activation, billing and payment collection are also essential to the business.")}`}
+const offerings=[
+[
+["Jio Prepaid","₹349","28 days","2 GB/day and unlimited 5G under applicable conditions.","Confirm the eligible plan, compatible device, 5G coverage and current terms.",jio+"mobile/"],
+["JioPlus Family","₹449","Postpaid base plan","75 GB listed data allowance. Jio's family-plan FAQ lists additional members at ₹150 per month each.","Check taxes, member limits, billing period, additional data and applicable charges.",jio+"selfcare/plans/mobility/postpaid-plans-home/"],
+["Mobile services","Explore","Additional needs","Data add-ons, international roaming and international calling packs.","Verify destination, validity, activation requirements and usage charges.",jio+"selfcare/plans/mobility/prepaid-plans-list/"]
+],
+[
+["JioFiber","₹399 + GST","30 Mbps","Jio's comparison page lists a 30 Mbps broadband option at this price.","Check the exact plan duration, installation charges, advance payment and availability.",jio+"selfcare/compare-plans/"],
+["JioAirFiber","Check address","Wireless home broadband","Home internet with entertainment options using a wireless last-mile connection.","Confirm serviceability, offered speed, usage policy, equipment and installation terms.",jio+"airfiber/"],
+["Home entertainment","Compare packs","TV and streaming","Eligible home packs may include TV channels, streaming apps and set-top box access.","Check the current app list, screens, subscriptions and advance rental.",jio+"selfcare/plans/fiber/"]
+],
+[
+["Jio × Canva","Up to 12 months","Limited-period promotion","Eligible subscribers may receive Canva Pro or Canva Pro Lite. The tier is displayed at claim time.","Terms state a 12-month offer window starting 16 September 2026, subject to change. One redemption per eligible subscriber. The claimed tier cannot be switched under the offer.",jio+"en-in/jio-canva-offer/"],
+["Canva activation","MyJio / Jio.com","Check before claiming","Use the eligible mobile account to view the offered tier and follow the activation instructions.","A specific tier or duration should never be guaranteed before checking eligibility.",jio+"jiocanvaoffer/"],
+["Entertainment benefits","Plan dependent","Bundled subscriptions","Selected mobile and home offers can include entertainment access.","Verify whether the customer must activate a benefit separately and when it expires.",jio+"mobile/"]
+],
+[
+["Business connectivity","Get a quote","For organisations","Dedicated connectivity, managed networks and branch connectivity.","Confirm locations, bandwidth, resilience, term and service-level requirements.",jio+"business/services/connectivity/"],
+["Managed SD-WAN","Get a quote","Multi-location business","Manage enterprise traffic across branches and applications.","Understand existing links, security needs and service scope.",jio+"business/services/connectivity/sd-wan/"],
+["Jio devices","Explore range","Customer equipment","Phones, routers and connected devices can help customers access digital services.","Check stock, warranty, product compatibility and current price before quoting.",jio+"mobile/"]
+]
+];
+function products(){return head(6,"Practise matching customer needs to Jio products and checking eligibility.")+
+`${note("<b>Website snapshot · 22 December 2026</b><br>Selected examples from Jio's official website. Prices, benefits, taxes and availability can change. This learning page does not automatically refresh tariffs. Open the official links or MyJio before making a commitment.",true)}
+<div class="tabs" id="offerTabs"></div><div id="offers"></div>
+<h2>Which product fits?</h2><div class="card"><p>Select a customer situation to reveal a suitable starting point.</p>
+<select id="customer" style="width:100%;padding:13px;border:1px solid #ccd7ee;border-radius:10px;background:white;color:#17294c" onchange="recommend()">
+<option value="">Choose a customer need</option><option value="0">I use mobile data every day and prefer prepaid.</option><option value="1">I want one monthly bill for my family.</option><option value="2">I need Wi-Fi in a flat without wired fibre access.</option><option value="3">My business has offices across six cities.</option><option value="4">I want to create marketing designs on Canva.</option></select><div id="recommendation" aria-live="polite"></div></div>
+<h2>Five checks before quoting an offer</h2>${["Verify the customer's account and eligibility.","Check validity, advance payment and applicable taxes.","Confirm device and network compatibility.","Explain benefit activation, limits and expiry.","Show the current official plan details before purchase."].map((x,i)=>`<label class="row" style="background:white;padding:13px;margin:6px 0;border-radius:10px;flex-wrap:nowrap"><input type="checkbox" style="width:19px;height:19px;accent-color:#1744ca" onchange="checklist()"><span>${x}</span></label>`).join("")}<div class="small" id="checklistCount">0 of 5 reviewed</div>`}
+function showOffers(i){offerTab=i;$("offerTabs").innerHTML=["Mobile","Home","Offers","Business & devices"].map((t,k)=>`<button class="${k===i?"selected":""}" onclick="showOffers(${k})">${t}</button>`).join("");$("offers").innerHTML=offerings[i].map(a=>`<div class="card"><div class="row"><span class="pill">${a[0]}</span><div class="spacer"></div><small>${a[2]}</small></div><div class="price">${a[1]}</div><p>${a[3]}</p><div class="small"><b>Verify before selling</b><br>${a[4]}</div>${link(a[5],"Check official details")}</div>`).join("")+(i===0?link(jio+"help/faq/mobile/postpaid-offerings/family-plans/what-is-jio-plus-family-plan/","Family plan add-on terms"):"")}
+function checklist(){$("checklistCount").textContent=document.querySelectorAll('input[type=checkbox]:checked').length+" of 5 reviewed"}
+function recommend(){let v=$("customer").value;let suggestions=["Compare prepaid options by daily data, validity and budget. Check whether the ₹349 example is currently available and eligible.","Explore JioPlus Family. Calculate total recurring charges including additional members and taxes.","Check AirFiber feasibility at the exact address before making a promise.","Explore JioBusiness SD-WAN or other enterprise connectivity after mapping sites and application needs.","Open the Canva offer in MyJio and verify the eligible tier and claim conditions."];$("recommendation").innerHTML=v===""?"":note(suggestions[+v])}
+function network(){return head(7,"Trace the journey of a video call or streaming request.")+
+`<h2>How does data reach a customer?</h2>${flow(["Content server","Fibre backbone","Local network","Last mile","Device"])}
+${details("1. Content servers and data centres","Applications and media are served from computing infrastructure. Cached content may be delivered from nearer locations.")}
+${details("2. National fibre backbone","High-capacity links connect cities, regions and network facilities.")}
+${details("3. Local aggregation","Traffic moves between backbone infrastructure and local access networks.")}
+${details("4. Last mile","Mobile and AirFiber customers use radio access. JioFiber uses optical fibre to reach the premises.")}
+${details("5. Customer device","Wi-Fi performance, device capability and placement influence the final experience.")}
+<h2>Understanding network economics</h2>
+<div class="grid">${card("CAPEX","Capital expenditure creates or acquires long-lived assets, including fibre, radio equipment and network systems.")}${card("OPEX","Operating expenditure includes running costs such as maintenance, power and support.")}</div>
+<div class="card"><span class="pill">NETWORK SIMULATOR</span><h3>How many customers cover the site cost?</h3><p>Assume ₹1 lakh monthly fixed cost, ₹220 revenue per customer and ₹30 variable cost per customer.</p>${range("site","Customers served",100,2500,500,10,"calcSite()")}<div id="siteResult" class="result"></div><small>Illustration assuming sufficient capacity. Capital costs and shared overhead are excluded.</small></div>
+${table(["Problem","Likely business impact"],[["Poor coverage","Lost acquisition opportunities"],["Congestion","Poor experience and potential churn"],["Downtime","Complaints and service disruption"],["Repeat faults","Higher support costs"],["Poor indoor Wi-Fi","Complaint and repeat visit risk"]])}
+${note("Network growth needs a balance between productive utilisation and sufficient spare capacity for a reliable customer experience.")}`}
+function calcSite(){let v=+$("site").value,n=v*190-100000;$("siteVal").textContent=count(v);$("siteResult").innerHTML=`<small>Monthly operating contribution</small><div class="stat">${n<0?"−":""}${money(Math.abs(n))}</div>Break-even point: 527 customers<br><small>${n<0?"The site has not covered its assumed running cost.":"The assumed monthly running costs are covered."}</small>`}
+function role(){return head(8,"Discover how teams work together across the customer lifecycle.")+
+`<h2>Every handover matters</h2>${flow(["Sales","Activation","Installation","Usage","Support","Retention"])}
+<p>Choose a team to explore how daily actions affect customer and business outcomes.</p>
+${details("Mobility and retail","Understand the customer's requirement, recommend a suitable plan and support correct activation. Monitor productive retailers, gross additions, early recharges and retention.")}
+${details("Home Sales","Qualify the lead, verify feasibility and explain the full cost. Monitor conversion, installations and early-life retention.")}
+${details("Home Connect","Install correctly, test coverage and demonstrate the service. Monitor first-time-right installation, installation turnaround time and repeat service requests.")}
+${details("Enterprise","Understand the business problem, coordinate solution delivery and follow up on billing. Monitor pipeline conversion, recurring revenue and SLA fulfilment.")}
+${details("Network operations","Maintain availability and resolve faults. Monitor throughput, downtime, repeat faults and mean time to repair.")}
+${details("Customer care","Listen carefully, diagnose the problem and confirm resolution. Monitor first-contact resolution, repeat complaints and customer satisfaction.")}
+${details("Managers and learning teams","Identify performance gaps, coach employees and evaluate changes in field behaviour. Monitor time to productivity, quality, retention and business outcomes.")}
+<h2>Case study · Repeat service visits</h2>
+<div class="card"><p>A team installs 1,000 home connections each month. Before coaching, 120 installations require a repeat visit. After coaching, 80 require a repeat visit.</p>
+${details("What changed?","Repeat visits fell from 12% to 8%, a reduction of 4 percentage points or approximately 33.3% relative to the original rate.")}
+${details("What is the potential financial impact?","At an illustrative ₹200 per avoidable visit, 40 fewer visits could save ₹8,000 per month, assuming the cost is actually avoidable.")}
+${details("Can we attribute the improvement to coaching?","Check similar teams, installation mix, equipment changes, seasonal variation and network issues before attributing the entire improvement to coaching.")}</div>
+${note("<b>Your first-week challenge</b><br>Ask your manager which customer outcome your role influences, which metric measures it, and what action you can take to improve it.")}`}
+const quiz=[
+["Which company operates Jio's telecom connectivity business?",["Reliance Retail","Reliance Jio Infocomm Limited","Jio Financial Services"],1,"RJIL operates the telecom connectivity business."],
+["What does ARPU mean?",["Average Revenue Per User","Annual Recharge Per Unit","Average Retail Productivity Update"],0,"ARPU measures average revenue per user during a period."],
+["A team adds 800 customers and loses 650. What is the net addition?",["1,450","650","150"],2,"800 − 650 = 150."],
+["Which technology connects an AirFiber customer's premises to the access network?",["A mandatory fibre cable into every flat","A wireless radio link","A satellite TV connection"],1,"AirFiber uses fixed wireless access."],
+["A connection earns ₹700 monthly and costs ₹300 monthly to serve. How long does ₹4,800 upfront investment take to recover?",["6 months","12 months","16 months"],1,"₹4,800 ÷ (₹700 − ₹300) = 12 months."],
+["Which solution would you explore for centrally managing connectivity across business branches?",["SD-WAN","A prepaid data booster","An individual entertainment pack"],0,"SD-WAN supports intelligent management across locations."],
+["Before promising an offer, what should you do?",["Refer to an old promotional message","Assume every customer is eligible","Check the current official terms and account eligibility"],2,"Offers, eligibility and benefits can change."],
+["Which is an example of capital expenditure?",["Monthly electricity bill","Building a new fibre network","Routine customer support activity"],1,"Fibre infrastructure is a long-lived asset."],
+["Which outcome best indicates successful home installation quality?",["Maximum bookings alone","Higher number of repeat complaints","High first-time-right completion and fewer repeat visits"],2,"Quality installation supports customer experience and operating efficiency."],
+["Why is retention commercially important?",["It extends recurring revenue and supports recovery of acquisition costs","It eliminates all network expenditure","It guarantees every customer buys a premium plan"],0,"Longer customer relationships can improve lifetime contribution."]
+];
+function assessment(){return head(9,"Apply what you have learned in ten practical questions.")+`<div id="assessment"></div>`}
+function renderQuiz(){
+if(qi>=quiz.length){let score=qa.filter((x,i)=>x===quiz[i][2]).length*10;best=Math.max(best,score);if(score>=80)finish(9);save();nav();
+$("assessment").innerHTML=`<div class="card center"><span class="pill ${score>=80?"green":""}">${score>=80?"ASSESSMENT PASSED":"REVIEW RECOMMENDED"}</span><div class="quizscore" style="background:conic-gradient(${score>=80?"#0d9b78":"#1744ca"} ${score}%,#e6ebf5 0)"><div>${score}%</div></div><h2>${score>=80?"Well done!":"Keep practising"}</h2><p>You answered ${score/10} of 10 questions correctly. The learning goal is 80%.</p>${done.length===9?note("<b>Learning journey complete</b><br>You have completed all eight modules and passed the assessment."):note("Complete the remaining module checks to finish the learning journey.")}<button class="primary" onclick="qi=0;qa=[];renderQuiz()">Retake assessment</button> <button class="secondary" onclick="go(0)">Course overview</button></div><h2>Review your answers</h2>${quiz.map((q,i)=>details(`${qa[i]===q[2]?"✓":"✗"} ${i+1}. ${q[0]}`,`Your answer: ${q[1][qa[i]]}<br><b>Correct answer: ${q[1][q[2]]}</b><br>${q[3]}`)).join("")}`;
+return}
+let q=quiz[qi],a=qa[qi];$("assessment").innerHTML=`<div class="card"><div class="row"><b>Question ${qi+1} of 10</b><div class="spacer"></div><span class="pill">PASS GOAL · 80%</span></div><div class="track" style="margin:17px 0"><div class="fill" style="width:${(qi+(a!==undefined?1:0))*10}%"></div></div><h2>${q[0]}</h2>${q[1].map((x,k)=>`<button class="option ${a!==undefined&&k===q[2]?"right":a===k?"wrong":""}" ${a!==undefined?"disabled":""} onclick="qa[qi]=${k};renderQuiz()">${String.fromCharCode(65+k)}. ${x}</button>`).join("")}${a!==undefined?`<div role="status" class="feedback ${a===q[2]?"":"bad"}"><b>${a===q[2]?"Correct!":"Review this concept."}</b> ${q[3]}</div><button class="primary" onclick="qi++;renderQuiz()">${qi===9?"View results":"Next question →"}</button>`:""}</div><p class="small">Practice assessment for self-learning. Scores are local to this browser and are not submitted to an employee record or LMS.</p>`;
+}
+function glossary(){return `<div class="chapterhead"><div class="eyebrow">REFERENCE</div><h1>Glossary & sources</h1><p>Revisit essential terms and verify current product details.</p></div>
+<h2>Business dictionary</h2><input id="search" placeholder="Search ARPU, churn, SLA…" aria-label="Search glossary" oninput="filterGlossary()" style="padding:14px;width:100%;border:1px solid #d5dfed;border-radius:12px">
+<div id="terms">${[["ARPU","Average revenue per user."],["CAPEX","Capital expenditure on long-lived assets."],["Churn","Customer losses measured as a proportion of the relevant customer base."],["Customer acquisition cost","Cost of acquiring a new customer."],["Customer lifetime value","Estimated economic value contributed by a customer over the relationship."],["EBITDA","Earnings before interest, taxes, depreciation and amortisation."],["FWA","Fixed wireless access, used to provide connectivity to a fixed location over a wireless link."],["Gross additions","New connections added during the period."],["GST","Goods and Services Tax."],["IoT","Internet of Things."],["JPL","Jio Platforms Limited."],["KYC","Know Your Customer. Required identity verification procedures."],["MNP","Mobile number portability."],["MRC","Monthly recurring charges."],["MTTR","Mean time to repair or restore, depending on the metric definition."],["Net additions","Gross additions less losses."],["OPEX","Operating expenditure."],["OTT","Over-the-top digital content delivered via the internet."],["PAT","Profit after tax."],["RJIL","Reliance Jio Infocomm Limited."],["ROCE","Return on capital employed."],["SD-WAN","Software-defined wide area network."],["SLA","Service level agreement."],["TAT","Turnaround time."],["TCV","Total contract value."]].map(x=>details(...x)).join("")}</div>
+<h2>Official references</h2><div class="card">${[[ril,"RIL Q2 FY27 financial and operational results"],["https://www.ril.com/ar2025-26/digital-services.html","Reliance digital services overview"],[jio+"mobile/","Jio Mobile"],[jio+"selfcare/plans/mobility/prepaid-plans-list/","Prepaid plans"],[jio+"selfcare/plans/mobility/postpaid-plans-home/","Postpaid plans"],[jio+"selfcare/compare-plans/","JioFiber plan comparison"],[jio+"airfiber/","JioAirFiber"],[jio+"business/services/connectivity/","JioBusiness"],[jio+"en-in/jio-canva-offer/","Jio Canva offer terms"]].map(x=>`<div>${link(...x)}</div>`).join("")}</div>
+${note("Based on the new employee learning guide and selected official public information reviewed on 22 December 2026. Illustrative calculations are designed for learning and are not internal cost estimates, sales targets or forecasts.")}
+<button class="primary" onclick="go(0)">Back to learning path</button>`}
+function filterGlossary(){let v=$("search").value.toLowerCase();document.querySelectorAll("#terms details").forEach(d=>d.hidden=!d.textContent.toLowerCase().includes(v))}
+function go(i){
+current=i;nav();$("side").classList.remove("open");
+let fn=[welcome,ecosystem,revenue,mobility,home,enterprise,products,network,role,assessment,glossary][i];
+$("main").innerHTML=fn()+(i>0&&i<9?check(i)+`<div class="bottom"><button class="ghost" onclick="go(${i-1})">← Previous</button><button id="nextBtn" class="primary" ${done.includes(i)?"":'disabled style="opacity:.45"'} onclick="next()">${i===8?"Start assessment":"Next module"} →</button></div><div class="small">${done.includes(i)?"Module completed ✓":"Answer the quick check correctly to unlock the next button."}</div>`:"")+`<div class="footer">Discover Jio · New employee learning · December 2026<br><a href="#" onclick="go(10);return false">Glossary & official references</a></div>`;
+if(i===2)calcRevenue();if(i===3)calcMobile();if(i===4)calcHome();if(i===6)showOffers(offerTab);if(i===7)calcSite();if(i===9)renderQuiz();
+window.scrollTo({top:0,behavior:"instant"});
+}
+go(0);
+</script>
+</body>
+</html>
